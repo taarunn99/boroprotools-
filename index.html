@@ -87,21 +87,67 @@ h1{margin-top:18px;font:600 clamp(54px,8.6vw,124px)/1.02 'Inter',sans-serif;lett
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 @media (prefers-reduced-motion:reduce){.snd.on .bars i{animation:none;height:9px}}
 @media (max-width:600px){.snd{right:14px;bottom:14px}}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.intro video{width:100%;height:100%;object-fit:cover;display:block}
+.intro.out{opacity:0;filter:blur(14px);transform:scale(1.06);pointer-events:none}
+.intro .bar{position:absolute;left:50%;bottom:44px;width:min(180px,40vw);height:2px;transform:translateX(-50%);background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.intro .bar i{position:absolute;inset:0;background:var(--o);transform-origin:left;transform:scaleX(0)}
+@media (max-aspect-ratio:1/1){.intro video{object-fit:contain}}
+/* page reveal after intro */
+.rv{transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1s cubic-bezier(.2,.7,.2,1)}
+body.pre .rv{opacity:0;transform:translateY(26px) scale(.985);filter:blur(8px)}
+body.pre #silk{opacity:0}
+#silk{transition:opacity 1.6s ease}
+body.pre .snd{opacity:0}
+.snd{transition:opacity .8s ease .9s,border-color .25s}
+@media (prefers-reduced-motion:reduce){.intro{display:none}body.pre .rv,body.pre #silk,body.pre .snd{opacity:1;transform:none;filter:none}}
 </style>
 </head>
-<body>
+<body class="pre">
+<div class="intro" id="intro" role="status" aria-label="Loading BORO Professional Tools">
+  <video id="iv" src="assets/intro.mp4" muted playsinline preload="auto"></video>
+  <div class="bar"><i id="ib"></i></div>
+</div>
+<script>
+{
+  /* loader: plays the BORO logo reveal, holds on the logo until the page has loaded, then dissolves into the site */
+  const d=document.body,o=document.getElementById('intro'),v=document.getElementById('iv'),b=document.getElementById('ib');
+  const HOLD=3.6;let loaded=false,done=false,held=false;
+  const setBar=x=>{b.style.transform='scaleX('+Math.max(0,Math.min(1,x))+')'};
+  const reveal=()=>{if(done)return;done=true;setBar(1);o.classList.add('out');setTimeout(()=>d.classList.remove('pre'),200);setTimeout(()=>o.remove(),1500)};
+  const markLoaded=()=>{if(loaded)return;loaded=true;if(held){held=false;v.play().catch(reveal)}};
+  Promise.all([new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true})),document.fonts?document.fonts.ready:Promise.resolve()]).then(markLoaded);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove();const go=()=>{o.remove();d.classList.remove('pre')};loaded?go():Promise.resolve().then(()=>addEventListener('load',go,{once:true}))}
+  else{
+    v.playbackRate=1.15;
+    v.addEventListener('timeupdate',()=>{
+      const dur=v.duration||5,t=v.currentTime;
+      setBar(loaded?t/dur:Math.min(.9,t/dur));
+      if(!loaded&&t>=HOLD&&!held){held=true;v.pause()}
+      if(loaded&&t>=dur-.45)reveal();
+    });
+    v.addEventListener('ended',reveal);v.addEventListener('error',()=>loaded?reveal():addEventListener('load',reveal,{once:true}));
+    o.addEventListener('click',()=>{if(loaded)reveal()});
+    const p=v.play();if(p)p.catch(()=>loaded?reveal():addEventListener('load',reveal,{once:true}));
+    setTimeout(()=>{if(v.currentTime===0&&loaded)reveal()},2500);
+    setTimeout(reveal,12000);
+  }
+}
+</script>
 <main>
   <div class="fallback" aria-hidden="true"></div>
   <canvas id="silk" aria-hidden="true"></canvas>
   <div class="vig" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <div class="top"><img src="assets/boro-logo.svg" alt="BORO Professional Tools" width="153" height="36"></div>
+  <div class="top rv" style="transition-delay:.05s"><img src="assets/boro-logo.svg" alt="BORO Professional Tools" width="153" height="36"></div>
 
-  <div class="badge"><i></i>Launching soon</div>
-  <h1>Coming soon</h1>
+  <div class="badge rv" style="transition-delay:.15s"><i></i>Launching soon</div>
+  <h1 class="rv" style="transition-delay:.25s">Coming soon</h1>
 
-  <section class="glass">
+  <section class="glass rv" style="transition-delay:.4s">
     <h2>Tools built for the trade.</h2>
     <p>BORO Professional Tools is almost here. Our full range for tile and surface professionals lands soon.</p>
     <hr>
@@ -112,7 +158,7 @@ h1{margin-top:18px;font:600 clamp(54px,8.6vw,124px)/1.02 'Inter',sans-serif;lett
   </section>
 
   <div class="wm" aria-hidden="true">BORO</div>
-  <div class="foot"><span>&copy; 2026 BORO Professional Tools</span><i></i><span>Tile &amp; surface tools</span></div>
+  <div class="foot rv" style="transition-delay:.6s"><span>&copy; 2026 BORO Professional Tools</span><i></i><span>Tile &amp; surface tools</span></div>
 </main>
 
 <script>
