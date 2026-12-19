@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BORO Professional Tools | Coming Soon</title>
+<meta name="description" content="BORO Professional Tools. Tile levelling systems, sponges, discs, painting tools, adhesives and silicone guns. Coming soon.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="BORO Professional Tools">
+<meta property="og:description" content="Coming soon.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+:root{--o:#FE6207}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+main{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 150px;isolation:isolate}
+
+/* background */
+#silk{position:absolute;inset:0;width:100%;height:100%;z-index:-3;display:block}
+.fallback{position:absolute;inset:0;z-index:-4;background:
+  radial-gradient(40% 30% at 52% 30%,rgba(254,98,7,.35),transparent 70%),
+  radial-gradient(60% 40% at 45% 35%,#24272c,transparent 70%),#000}
+.vig{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 70% at 50% 40%,transparent 45%,rgba(0,0,0,.55) 80%,#000 100%),linear-gradient(to bottom,#000 0,rgba(0,0,0,.6) 9%,transparent 22%,transparent 60%,#000 95%)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* logo */
+.top{position:absolute;top:32px;left:0;right:0;display:flex;justify-content:center}
+.top img{height:36px;width:auto;display:block}
+
+/* badge + heading */
+.badge{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 15px 0 12px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font:500 12px/1 'Inter',sans-serif;color:#eaeaea}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--o);box-shadow:0 0 10px 2px rgba(254,98,7,.7)}
+h1{margin-top:18px;font:600 clamp(54px,8.6vw,124px)/1.02 'Inter',sans-serif;letter-spacing:-.055em;text-align:center;
+  background:linear-gradient(180deg,#fff 35%,#a9a9a9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 40px rgba(0,0,0,.65))}
+
+/* glass card */
+.glass{position:relative;margin-top:-6px;width:min(560px,100%);padding:38px clamp(22px,5vw,44px) 30px;border-radius:24px;text-align:center;
+  background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 40%,rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 40px 90px -20px rgba(0,0,0,.8)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(254,98,7,.25) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass h2{font:500 clamp(21px,2.2vw,26px)/1.25 'Inter',sans-serif;letter-spacing:-.025em}
+.glass p{margin:10px auto 0;max-width:380px;font:400 13.5px/1.65 'Inter',sans-serif;color:#b3b3b3}
+.glass hr{border:0;height:1px;margin:26px 0 18px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
+.glass small{display:block;font:500 10.5px/1 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7d7d7d}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+.chips span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:9px;
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);font:500 11.5px/1 'Inter',sans-serif;color:#d6d6d6}
+.chips span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--o)}
+
+/* bottom */
+.wm{position:absolute;left:50%;bottom:0;transform:translate(-50%,46%);z-index:-1;font:800 clamp(180px,30vw,500px)/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 55%);-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none}
+.foot{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:12px;font:400 11.5px/1 'Inter',sans-serif;color:#7a7a7a}
+.foot i{width:3px;height:3px;border-radius:50%;background:#444}
+
+@media (max-width:600px){
+  main{padding:96px 16px 120px}
+  .top img{height:30px}
+  .foot{flex-direction:column;gap:7px}.foot i{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="fallback" aria-hidden="true"></div>
+  <canvas id="silk" aria-hidden="true"></canvas>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="top"><img src="assets/boro-logo.svg" alt="BORO Professional Tools" width="153" height="36"></div>
+
+  <div class="badge"><i></i>Launching soon</div>
+  <h1>Coming soon</h1>
+
+  <section class="glass">
+    <h2>Tools built for the trade.</h2>
+    <p>BORO Professional Tools is almost here. Our full range for tile and surface professionals lands soon.</p>
+    <hr>
+    <small>The range</small>
+    <div class="chips">
+      <span>Tile Levelling System</span><span>Sponges</span><span>Discs</span><span>Painting Tools</span><span>Adhesives</span><span>Silicone Gun</span>
+    </div>
+  </section>
+
+  <div class="wm" aria-hidden="true">BORO</div>
+  <div class="foot"><span>&copy; 2026 BORO Professional Tools</span><i></i><span>Tile &amp; surface tools</span></div>
+</main>
+
+<script>
+{
+  const c=document.getElementById('silk');
+  const gl=c.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+  if(gl){
+    const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs=`precision highp float;
+uniform vec2 r;uniform float t;
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;
+  vec2 q=uv-vec2(0.,.10);
+  vec2 p=q*vec2(1.1,1.6);
+  for(int i=1;i<6;i++){
+    float fi=float(i);
+    p.x+=.55/fi*sin(fi*1.9*p.y+t*.10+fi*.9);
+    p.y+=.45/fi*cos(fi*1.5*p.x-t*.08+fi*1.7);
+  }
+  float a=p.x*3.+p.y*1.2;
+  float v=.5+.5*sin(a);
+  float w=.5+.5*sin(a+1.25);
+  vec2 qq=q*vec2(.9,1.7);
+  float m=exp(-dot(qq,qq)*2.6);
+  vec3 col=vec3(.10,.105,.12)*(.25+1.4*v*v);
+  col+=vec3(.62,.64,.70)*pow(v,16.)*.6;
+  col+=vec3(.996,.384,.027)*pow(w,28.)*1.15;
+  col+=vec3(1.,.78,.55)*pow(w,90.)*.8;
+  gl_FragColor=vec4(col*m,1.);
+}`;
+    const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+    const pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+    if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+      gl.useProgram(pr);
+      const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+      const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
+      const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const size=()=>{const d=Math.min(devicePixelRatio||1,1.5)*.75;c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);gl.viewport(0,0,c.width,c.height)};
+      const draw=ms=>{gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,8+ms/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!still)requestAnimationFrame(draw)};
+      const ro=new ResizeObserver(()=>{size();if(still)draw(0)});ro.observe(c);
+      size();requestAnimationFrame(draw);
+    }
+  }
+}
+</script>
+</body>
+</html>
